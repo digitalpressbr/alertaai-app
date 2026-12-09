@@ -955,6 +955,7 @@ body[data-view="relat"] .panel:has(.empty){display:none}
   color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer;text-transform:capitalize}
 .diaspick .dia.on{background:var(--green-d);border-color:var(--green-d);color:#fff}
 
+.dp-assina{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 4px;color:var(--soft);font-size:12px}.dp-assina img{width:26px;height:26px;border-radius:50%}
 </style>
 </head>
 <body>
@@ -968,6 +969,7 @@ body[data-view="relat"] .panel:has(.empty){display:none}
     <button class="btn mt18" id="lg-btn">Entrar</button><div id="lg-msg" class="msg"></div>
     <div style="text-align:center;margin-top:13px"><a id="lg-forgot" style="font-size:13px;color:var(--green);font-weight:600;cursor:pointer">Esqueci minha senha</a></div>
     <div class="hint">Ainda não tem acesso? Abra o WhatsApp do AlertaAí e digite <b>acesso</b> que eu te envio o link. 🦉</div>
+    <div class="dp-assina"><img src="digitalpress.png" alt="Digital Press BR"><span>Desenvolvido por Digital Press BR</span></div>
   </div>
 </div>
 
@@ -1094,13 +1096,13 @@ $('ac-b-senha').onclick=async()=>{const s=$('ac-senha').value,s2=$('ac-senha2').
 
 /* APP */
 const NAV_GROUPS=[
- ['Visão geral',[['inicio','🏠','Início'],['agenda','📅','Agenda'],['listas','🛒','Listas'],['servicos','🔧','Serviços']]],
+ ['Visão geral',[['inicio','🏠','Início'],['agenda','📅','Agenda'],['listas','🛒','Listas']]],
  ['Contas',[['pagar','💸','A pagar'],['receber','💰','A receber'],['fluxo','📊','Movimentações']]],
  ['Contatos',[['cli','👥','Clientes'],['forn','🏢','Fornecedores']]],
  ['Relatórios',[['relat','📈','Relatórios'],['mais','⚙️','Ajustes']]],
 ];
 const MOBILE_TABS=[['inicio','🏠','Início'],['agenda','📅','Agenda'],['__fab__','',''],['financeiro','💰','Contas'],['mais','⚙️','Ajustes']];
-const ROUTES={inicio:viewInicio,agenda:viewAgenda,listas:viewListas,servicos:viewServicos,pagar:viewContasPagar,receber:viewContasReceber,fluxo:viewFluxo,forn:viewFornecedores,cli:viewClientes,cat:viewCategorias,relat:viewRelatorios,assinatura:viewAssinatura,mais:viewMais,financeiro:viewContasPagar,rec:viewRecorrentes,dono:viewPainelDono,privacidade:viewPrivacidade};
+const ROUTES={inicio:viewInicio,agenda:viewAgenda,listas:viewListas,servicos:viewAgenda,pagar:viewContasPagar,receber:viewContasReceber,fluxo:viewFluxo,forn:viewFornecedores,cli:viewClientes,cat:viewCategorias,relat:viewRelatorios,assinatura:viewAssinatura,mais:viewMais,financeiro:viewContasPagar,rec:viewRecorrentes,dono:viewPainelDono,privacidade:viewPrivacidade};
 async function abrirApp(){
   show('screen-main');
   const hoje=new Date(Date.now()-3*3600e3);S.ano=hoje.getUTCFullYear();S.mes=hoje.getUTCMonth();
@@ -1923,7 +1925,7 @@ async function viewServicos(){
 function viewMais(){
   const pct=Math.min(100,(S.storageBytes/(LIMITE_MB*1048576))*100).toFixed(1);
   // 👑 o atalho do painel do dono só entra na lista se o SERVIDOR já tiver liberado (S.dono).
-  const links=[['listas','🛒','Listas de compras'],['servicos','🔧','Serviços pendentes'],['rec','🔁','O que se repete'],['receber','💰','Contas a receber'],['fluxo','📊','Fluxo de caixa'],['forn','🏢','Fornecedores'],['cli','👥','Clientes'],['cat','🏷️','Categorias'],['relat','📈','Relatórios'],['assinatura','💎','Assinatura']];
+  const links=[['listas','🛒','Listas de compras'],['rec','🔁','O que se repete'],['receber','💰','Contas a receber'],['fluxo','📊','Fluxo de caixa'],['forn','🏢','Fornecedores'],['cli','👥','Clientes'],['cat','🏷️','Categorias'],['relat','📈','Relatórios'],['assinatura','💎','Assinatura']];
   if(S.dono)links.unshift(['dono','👑','Painel do dono']);
   let h=`<div class="ph"><div><h1>Ajustes</h1><div class="d">Atalhos, cadastros e suporte</div></div></div>
   <div class="hubgrid">${links.map(([k,ic,l])=>`<button class="hubcard" data-go="${k}"><span class="hi">${ic}</span><span class="hl">${l}</span></button>`).join('')}</div>
@@ -1955,7 +1957,7 @@ function viewMais(){
     <span style="color:var(--soft);font-size:19px">›</span>
   </div>
   <div class="support">🛟 <b>Suporte AlertaAí</b><br>Deu algum problema ou tem uma sugestão? Fale com a gente — chega na hora pro nosso suporte.<br><button class="btn" onclick="abrirSuporte('Aberto pelo menu Mais')" style="margin:12px auto 0;max-width:280px">🆘 Falar com o suporte</button><br><span style="font-size:12px;color:var(--soft)">ou por e-mail: digitalpressbr@gmail.com</span></div>
-  <div style="text-align:center;color:var(--soft);font-size:12px;margin:18px 0 4px">AlertaAí · um produto Digital Press 🦉</div>`;
+  <div class="dp-assina"><img src="digitalpress.png" alt="Digital Press BR"><span>Desenvolvido por Digital Press BR</span></div>`;
   const v=$('view');v.innerHTML=h;
   v.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>irPara(e.dataset.go));
   if($('mais-instalar'))$('mais-instalar').onclick=instalarApp;
